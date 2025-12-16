@@ -1,0 +1,54 @@
+---
+# Default/Local profile
+spring:
+  profiles:
+    active: default
+
+cds:
+  security:
+    authentication:
+      kind: none
+  
+  dataSource:
+    auto-config:
+      enabled: true
+  
+  outbox:
+    enabled: false
+  
+  messaging:
+    enabled: false
+
+server:
+  port: 8080
+
+---
+# Production profile (HANA Cloud)
+spring:
+  config:
+    activate:
+      on-profile: production
+
+cds:
+  security:
+    authentication:
+      mode: never  # Changed from xsuaa
+  
+  dataSource:
+    auto-config:
+      enabled: true
+  
+  outbox:
+    enabled: false
+  
+  messaging:
+    enabled: false
+
+server:
+  port: ${PORT:8080}
+
+logging:
+  level:
+    com.sap.cds: DEBUG
+    org.springframework.jdbc: DEBUG
+    root: INFO
